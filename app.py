@@ -369,4 +369,4 @@ async def stream_media(r:Request,mid:int,fname:str):
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))
     # Log level ko "info" rakho taaki hamara filter kaam kar sake
-    uvicorn.run("app:app", host="0.0.0.0", port=port, log_level="info")
+    uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")
