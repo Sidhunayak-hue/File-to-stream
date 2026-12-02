@@ -75,11 +75,16 @@ async def lifespan(app: FastAPI):
         print(f"!!! FATAL ERROR: Bot startup ke dauraan error aa gaya: {traceback.format_exc()}")
     
     yield
-    
-    print("--- Lifespan: Server band ho raha hai... ---")
+
+print("--- Lifespan: Server band ho raha hai... ---")
+
+try:
     if bot.is_initialized:
         await bot.stop()
-    print("--- Lifespan: Shutdown poora hua. ---")
+except Exception as e:
+    print(f"Shutdown warning: {e}")
+
+print("--- Lifespan: Shutdown poora hua. ---")
 
 app = FastAPI(lifespan=lifespan)
 templates = Jinja2Templates(directory="templates")
